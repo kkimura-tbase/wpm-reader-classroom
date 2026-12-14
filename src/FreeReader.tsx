@@ -4,10 +4,11 @@ import type { NotesControls } from "./NotesBoard";
 import { downloadMarkedLesson } from "./markedImage";
 import { allowance, downloadJson, lookupKey, measuredWpm, tokenize } from "./lesson";
 import type { ReadingLesson, ReadingRecord } from "./lesson";
-import { clearReadingSession, loadReadingSession, LOOKUP_LIMITS, MAX_READING_RATIO, MIN_READING_RATIO, saveReadingSession } from "./readingSession";
+import { clearReadingSession, loadReadingSession, MAX_LOOKUP_PERCENT, MAX_READING_RATIO, MIN_READING_RATIO, saveReadingSession } from "./readingSession";
 
 const NotesBoard = memo(Board);
 const DEFAULT_RATIO = 50;
+const LOOKUP_TICKS = [0, 1, 2, 3, 5, 10, 15, MAX_LOOKUP_PERCENT];
 
 function storedRecords(): ReadingRecord[] {
   try {
@@ -242,8 +243,20 @@ export default function FreeReader({ onBusy, lesson, setLesson }: { onBusy: (bus
       <fieldset disabled={phase !== "ready"}>
         <label>調べられる単語数：{limit}語まで（本文の{percent}%）
           <span className="fr-slider-control">
-          <input className="fr-lookup-slider" aria-label="辞書利用の上限" aria-valuetext={`本文の${percent}%・${limit}語まで`} type="range" min="0" max={LOOKUP_LIMITS.length - 1} step="1" value={LOOKUP_LIMITS.findIndex(value => value === percent)} onChange={e => setPercent(LOOKUP_LIMITS[Number(e.target.value)])} />
-          <span className="fr-slider-labels" aria-hidden="true">{LOOKUP_LIMITS.map((value, index) => <span key={value} style={{ left: `${index * 100 / (LOOKUP_LIMITS.length - 1)}%` }}>{value}%</span>)}</span>
+            <input
+              className="fr-lookup-slider"
+              aria-label="辞書利用の上限"
+              aria-valuetext={`本文の${percent}%・${limit}語まで`}
+              type="range"
+              min={0}
+              max={MAX_LOOKUP_PERCENT}
+              step={1}
+              value={percent}
+              onChange={e => setPercent(e.currentTarget.valueAsNumber)}
+            />
+            <span className="fr-slider-labels" aria-hidden="true">
+              {LOOKUP_TICKS.map(value => <span key={value} style={{ left: `${value * 100 / MAX_LOOKUP_PERCENT}%` }}>{value}%</span>)}
+            </span>
           </span>
         </label>
         {percent > 0 && limit === 0 && <p>上限は0語です。調べる場合は割合を増やしてください。</p>}

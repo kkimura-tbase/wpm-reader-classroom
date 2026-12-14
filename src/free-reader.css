@@ -127,7 +127,7 @@
 .fr-layout-controls .fr-ratio input[type=range]{display:inline-block;width:180px;margin:0}.fr-reading-status>span:last-child{font-variant-numeric:tabular-nums}
 .fr-empty{max-width:900px;margin:40px auto;padding:32px;text-align:center}.fr-empty h1{font-size:24px}.fr-empty p{line-height:1.8;color:#52646a}
 
-.fr-slider-control{display:block;width:100%;max-width:420px;margin-top:8px}
+.fr-slider-control{display:block;width:100%;max-width:560px;margin-top:8px}
 .free-reader input.fr-lookup-slider[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;max-width:none;height:44px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
 .fr-lookup-slider::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#c5d3cc}
 .fr-lookup-slider::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:0;border-radius:50%;background:#287b69;margin-top:-7px}
@@ -135,6 +135,12 @@
 .fr-lookup-slider::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#287b69}
 .fr-slider-labels{position:relative;display:block;height:20px;margin:0 10px;font-size:12px;color:#52646a}
 .fr-slider-labels>span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+/* Stagger the 1% and 3% labels on narrow screens without shifting their centers. */
+@media(max-width:600px){
+  .fr-slider-control .fr-slider-labels{height:36px}
+  .fr-slider-control .fr-slider-labels>span:is(:nth-child(2),:nth-child(4)){top:16px}
+  .fr-slider-control .fr-slider-labels>span:is(:nth-child(2),:nth-child(4))::before{content:"";position:absolute;bottom:100%;left:50%;height:10px;border-left:1px solid #c5d3cc}
+}
 .fr-gloss-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:14px}
 .fr-gloss .fr-gloss-actions>button{width:100%;min-height:44px;margin:0;padding:10px 13px;font-size:12px}
 /* Concise controls shared by both reading modes. */
